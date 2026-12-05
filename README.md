@@ -1,98 +1,207 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Heroes App Backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+API REST para consultar y gestionar un catálogo de héroes y villanos. Desarrollada con **NestJS y TypeScript**, expone información de personajes, búsqueda por atributos, paginación y estadísticas para su consumo desde una aplicación frontend.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+[Explorar el catálogo desplegado](https://heroes-app-backend-p9k5.onrender.com/api/heroes) · [Consultar estadísticas](https://heroes-app-backend-p9k5.onrender.com/api/heroes/summary)
 
-## Description
+## Funcionalidades
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- Listado paginado con filtro por categoría.
+- Consulta de personajes por ID o slug.
+- Búsqueda combinada por nombre o alias, equipo, categoría, universo, estado y fuerza mínima.
+- Resumen del catálogo: totales de héroes y villanos, personaje más fuerte y personaje más inteligente.
+- Creación y eliminación de personajes en memoria.
+- Validación de entradas mediante DTOs y un `ValidationPipe` global.
+- Imágenes de personajes servidas como archivos estáticos.
+- CORS habilitado para integrar clientes frontend.
 
-## Project setup
+## Tecnologías
 
-```bash
-$ npm install
-```
+| Área | Herramientas |
+| --- | --- |
+| Lenguaje | TypeScript |
+| Backend | Node.js, NestJS 11 y adaptador Express |
+| Validación | class-validator y class-transformer |
+| Datos | Catálogo inicial en TypeScript y almacenamiento en memoria |
+| Herramientas | Nest CLI, ESLint y Prettier |
+| Despliegue | Render |
 
-## Compile and run the project
+## Ejecutar en local
 
-```bash
-# development
-$ npm run start
+### Requisitos
 
-# watch mode
-$ npm run start:dev
+- Node.js 20 o superior, compatible con NestJS 11.
+- npm y Git.
 
-# production mode
-$ npm run start:prod
-```
-
-## Run tests
+No requiere base de datos, Docker ni credenciales externas.
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+git clone https://github.com/jordytiradotorres/heroes-app-backend.git
+cd heroes-app-backend
+npm ci
+npm run start:dev
 ```
 
-## Deployment
+La API queda disponible en **http://localhost:3000/api/heroes**. El modo de desarrollo recompila y reinicia el servidor cuando cambian los archivos.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+### Configuración
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+| Variable | Valor predeterminado | Uso |
+| --- | --- | --- |
+| `PORT` | `3000` | Puerto HTTP del servidor |
+
+`PORT` se lee desde el entorno del proceso. La aplicación no incorpora un cargador de archivos `.env`; no es necesario crear uno para ejecutarla.
+
+Para cambiar el puerto en PowerShell:
+
+```powershell
+$env:PORT = '3001'
+npm run start:dev
+```
+
+En Bash:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+PORT=3001 npm run start:dev
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+### Compilar y ejecutar
 
-## Resources
+```bash
+npm run build
+npm run start:prod
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+La compilación genera `dist/`. Conserva también la carpeta `public/`, utilizada para servir imágenes y la página estática de inicio.
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+## API
 
-## Support
+Todas las rutas de negocio utilizan el prefijo **`/api`**.
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+| Método | Ruta | Descripción |
+| --- | --- | --- |
+| `GET` | `/api/heroes` | Lista paginada de personajes |
+| `GET` | `/api/heroes/summary` | Estadísticas del catálogo |
+| `GET` | `/api/heroes/search` | Búsqueda por uno o varios atributos |
+| `GET` | `/api/heroes/:idOrSlug` | Detalle por ID o slug |
+| `POST` | `/api/heroes` | Crea un personaje en memoria |
+| `PATCH` | `/api/heroes/:idOrSlug` | Devuelve el personaje combinado con los campos enviados; actualmente no guarda la modificación |
+| `DELETE` | `/api/heroes/:id` | Elimina un personaje por ID en memoria |
 
-## Stay in touch
+### Listado y paginación
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+```http
+GET /api/heroes?limit=6&offset=0&category=Hero
+```
 
-## License
+| Parámetro | Predeterminado | Comportamiento |
+| --- | --- | --- |
+| `limit` | `6` | Cantidad de resultados; mínimo `1` |
+| `offset` | `0` | Cantidad de registros que se omiten; mínimo `0` |
+| `category` | `all` | Coincidencia exacta sin distinguir mayúsculas; por ejemplo, `Hero` o `Villain` |
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+La respuesta contiene `total`, `pages` y el arreglo `heroes`.
+
+### Búsqueda y detalle
+
+```http
+GET /api/heroes/search?name=batman&universe=DC&strength=5
+GET /api/heroes/clark-kent
+GET /api/heroes/1
+```
+
+La búsqueda admite `name`, `team`, `category`, `universe`, `status` y `strength`. Los filtros se combinan: los textos utilizan coincidencias parciales sin distinguir mayúsculas y `strength` indica la fuerza mínima. `name` consulta tanto el nombre como el alias. Los resultados se devuelven en un arreglo ordenado por nombre.
+
+Envía al menos un filtro de búsqueda; una consulta sin filtros devuelve `400 Bad Request`.
+
+### Crear un personaje
+
+Envía un `POST /api/heroes` con `Content-Type: application/json` y este formato:
+
+```json
+{
+  "name": "Aurora Vega",
+  "slug": "aurora-vega",
+  "alias": "Aurora",
+  "powers": ["Control de la luz", "Vuelo"],
+  "description": "Protectora de una ciudad costera.",
+  "strength": 7,
+  "intelligence": 8,
+  "speed": 9,
+  "durability": 6,
+  "team": "Guardianes del Alba",
+  "image": "1.jpeg",
+  "firstAppearance": "2025",
+  "status": "Active",
+  "category": "Hero",
+  "universe": "Original"
+}
+```
+
+Todos los campos del ejemplo son requeridos por el DTO de creación. El servidor asigna el `id` y genera el `slug` a partir del nombre, aunque el DTO también exige recibir `slug`. Los atributos numéricos no tienen un rango máximo definido en la validación actual.
+
+Los campos no declarados en los DTOs se rechazan con `400 Bad Request`. Si el personaje solicitado no existe, la API devuelve `404 Not Found`.
+
+### Imágenes
+
+El campo `image` contiene el nombre del archivo. Para `1.jpeg`, la URL es:
+
+- Local: `http://localhost:3000/images/1.jpeg`
+- Render: [Ver imagen de ejemplo](https://heroes-app-backend-p9k5.onrender.com/images/1.jpeg)
+
+## Despliegue en Render
+
+**URL del servicio:** https://heroes-app-backend-p9k5.onrender.com/
+
+La raíz muestra una página estática básica; para consultar los datos utiliza **`/api/heroes`**.
+
+Para desplegar el repositorio como un servicio web de Node.js:
+
+| Configuración | Valor |
+| --- | --- |
+| Build command | `npm ci && npm run build` |
+| Start command | `npm run start:prod` |
+| Puerto | El asignado por Render mediante `PORT` |
+
+## Estructura
+
+```text
+src/
+├── main.ts                  # Inicio, CORS, prefijo /api y validación global
+├── app.module.ts            # Módulos y configuración de archivos estáticos
+├── common/dto/              # Parámetros de paginación
+├── data/heroes.data.ts      # Catálogo inicial
+└── heroes/
+    ├── dto/                 # Creación, actualización y búsqueda
+    ├── entities/            # Modelo de personaje
+    ├── heroes.controller.ts # Rutas HTTP
+    ├── heroes.service.ts    # Consultas y operaciones en memoria
+    └── heroes.module.ts
+public/
+├── images/                  # Imágenes del catálogo
+└── index.html               # Página estática de inicio
+```
+
+## Comandos disponibles
+
+| Comando | Uso |
+| --- | --- |
+| `npm run start:dev` | Desarrollo con recompilación automática |
+| `npm start` | Inicio mediante Nest CLI |
+| `npm run start:debug` | Desarrollo con depurador |
+| `npm run build` | Compilación a JavaScript |
+| `npm run start:prod` | Ejecución de la compilación |
+| `npm run lint` | ESLint con corrección automática |
+| `npm run format` | Formato con Prettier |
+
+El repositorio incluye configuración y scripts de Jest, pero actualmente no contiene archivos de pruebas. El script `test:e2e` referencia una configuración que todavía no está incluida. Por ello, esos scripts no representan una suite de pruebas implementada.
+
+## Alcance actual
+
+Los datos se cargan desde `src/data/heroes.data.ts` al iniciar el proceso. Las altas y bajas se conservan únicamente durante esa ejecución y se restablecen al reiniciar o redesplegar. Las instancias independientes no comparten cambios.
+
+El endpoint `PATCH` construye y devuelve una respuesta con las modificaciones, pero no actualiza el catálogo almacenado. La API tampoco implementa autenticación ni autorización. Su alcance actual es servir como backend de demostración e integración frontend.
+
+## Autor
+
+**Jordy Tirado Torres** · [GitHub](https://github.com/jordytiradotorres) · [LinkedIn](https://www.linkedin.com/in/jordytiradotorres-developer/)
